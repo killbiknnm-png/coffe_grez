@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кафе Грёз • Луховицы</title>
+<style>
+:root {
+  --green-dark: #145232;
+  --green: #1E6B43;
+  --green-mid: #288554;
+  --green-light: #3AA068;
+  --green-soft: #E8F5EE;
+  --green-pale: #F0F7F3;
+  --cream: #FAFAF7;
+  --gold: #C9A84C;
+  --gold-light: #E8C98A;
+  --gold-dark: #A8872E;
+  --dark: #0F1A14;
+  --dark-card: #1A2E23;
+  --text-dark: #1a2e23;
+  --text-body: #3d4f45;
+  --text-muted: #7a8a82;
+  --white: #ffffff;
+  --radius: 20px;
+  --radius-sm: 14px;
+  --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--cream);
+  color: var(--text-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+
+.scroll-progress {
+  position: fixed; top: 0; left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--green-light), var(--gold));
+  z-index: 10000; width: 0%;
+}
+
+.header {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(30, 107, 67, 0.06);
+  transition: var(--transition);
+}
+.header.scrolled { box-shadow: 0 4px 30px rgba(30, 107, 67, 0.1); }
+.header-inner {
+  max-width: 1320px; margin: 0 auto;
+  padding: 14px 28px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.logo-wrap { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+.logo-avatar {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  border: 2px solid var(--green);
+  overflow: hidden;
+  background: var(--green-dark);
+  box-shadow: 0 4px 12px rgba(30, 107, 67, 0.2);
+  transition: var(--transition);
+}
+.logo-avatar:hover { transform: scale(1.08); }
+.logo-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.logo-text { display: flex; flex-direction: column; line-height: 1.15; }
+.logo-text strong { font-size: 1.1rem; font-weight: 800; color: var(--green-dark); }
+.logo-text span { font-size: 0.72rem; color: var(--text-muted); }
+.nav-desktop { display: flex; align-items: center; gap: 30px; }
+.nav-desktop a {
+  color: var(--text-body); text-decoration: none;
+  font-size: 0.92rem; font-weight: 600;
+  transition: var(--transition); position: relative;
+}
+.nav-desktop a::after {
+  content: ''; position: absolute;
+  bottom: -4px; left: 0; width: 0; height: 2px;
+  background: var(--green); transition: var(--transition);
+}
+.nav-desktop a:hover { color: var(--green); }
+.nav-desktop a:hover::after { width: 100%; }
+.header-buttons { display: flex; gap: 10px; align-items: center; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px; padding: 11px 22px; border-radius: 50px;
+  font-size: 0.88rem; font-weight: 600;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: var(--transition); white-space: nowrap;
+}
+.btn-primary { background: var(--green); color: #fff; box-shadow: 0 4px 16px rgba(40, 133, 84, 0.3); }
+.btn-primary:hover { background: var(--green-dark); transform: translateY(-3px); }
+.btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: #fff; box-shadow: 0 4px 16px rgba(201, 168, 76, 0.35); }
+.btn-gold:hover { transform: translateY(-3px); }
+.btn-outline { background: transparent; color: var(--green-dark); border: 2px solid var(--green); }
+.btn-outline:hover { background: var(--green); color: #fff; }
+.btn-telegram { background: #2AABEE; color: #fff; }
+.btn-telegram:hover { background: #229ED9; transform: translateY(-3px); }
+.btn-white { background: #fff; color: var(--green-dark); box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+.btn-white:hover { transform: translateY(-3px); }
+
+.burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; z-index: 1001; }
+.burger span { display: block; width: 24px; height: 2.5px; background: var(--green-dark); border-radius: 2px; transition: var(--transition); }
+.burger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.burger.active span:nth-child(2) { opacity: 0; }
+.burger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+.mobile-menu {
+  display: none; position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(20px);
+  z-index: 999;
+  flex-direction: column; align-items: center; justify-content: center; gap: 24px;
+}
+.mobile-menu.active { display: flex; }
+.mobile-menu a { color: var(--text-dark); text-decoration: none; font-size: 1.3rem; font-weight: 600; }
+
+/* ============ HERO — ФОТО ЗАЛА ============ */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  padding: 120px 24px 80px;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background-image: url('https://i.ibb.co/JjjL62QY/XXXL-1.webp');
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+  animation: kenBurns 30s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes kenBurns {
+  0% { transform: scale(1.02); }
+  100% { transform: scale(1.12); }
+}
+
+.hero-bg::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg,
+    rgba(15, 26, 20, 0.75) 0%,
+    rgba(30, 107, 67, 0.6) 45%,
+    rgba(15, 26, 20, 0.72) 100%);
+}
+
+.hero-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.35) 100%);
+}
+
+.hero-content { max-width: 880px; text-align: center; position: relative; z-index: 2; }
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 10px 22px; border-radius: 50px;
+  font-size: 0.88rem; color: #fff;
+  margin-bottom: 28px;
+  animation: fadeInDown 0.8s ease 0.1s both;
+}
+.hero-badge .star { color: var(--gold-light); font-size: 1.1rem; }
+
+.hero h1 {
+  font-size: clamp(2rem, 5.5vw, 3.8rem);
+  font-weight: 800; color: #fff;
+  line-height: 1.1; margin-bottom: 24px;
+  animation: fadeInUp 0.8s ease 0.2s both;
+  letter-spacing: -1px;
+  text-shadow: 0 4px 30px rgba(0,0,0,0.5);
+}
+.hero h1 .accent { color: var(--gold-light); font-style: italic; font-weight: 300; }
+
+.hero-subtitle {
+  font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+  color: rgba(255, 255, 255, 0.95);
+  margin-bottom: 40px; line-height: 1.7;
+  animation: fadeInUp 0.8s ease 0.4s both;
+  max-width: 700px; margin-left: auto; margin-right: auto;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+}
+
+.hero-buttons {
+  display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+  animation: fadeInUp 0.8s ease 0.6s both;
+}
+.hero-buttons .btn { padding: 16px 32px; font-size: 1rem; font-weight: 700; }
+
+.scroll-indicator {
+  position: absolute; bottom: 30px; left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255,255,255,0.7); font-size: 0.85rem;
+  animation: bounce 2s infinite; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-10px); }
+}
+
+.section { padding: 100px 24px; position: relative; }
+.container { max-width: 1280px; margin: 0 auto; }
+.section-header { text-align: center; margin-bottom: 64px; }
+.section-tag {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-size: 0.8rem; font-weight: 700; color: var(--green);
+  letter-spacing: 3px; text-transform: uppercase; margin-bottom: 16px;
+}
+.section-tag::before, .section-tag::after {
+  content: ''; width: 40px; height: 1px; background: var(--green); opacity: 0.4;
+}
+.section-header h2 {
+  font-size: clamp(1.9rem, 4.5vw, 3rem);
+  font-weight: 800; color: var(--text-dark);
+  margin-bottom: 16px; line-height: 1.15; letter-spacing: -1px;
+}
+.section-header p { color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+.stats-section {
+  background: var(--white); padding: 70px 24px;
+  border-bottom: 1px solid rgba(30, 107, 67, 0.06);
+}
+.stats-grid {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px;
+}
+.stat-item { text-align: center; padding: 20px; position: relative; }
+.stat-item:not(:last-child)::after {
+  content: ''; position: absolute; right: 0; top: 20%; height: 60%; width: 1px;
+  background: rgba(30, 107, 67, 0.1);
+}
+.stat-number {
+  font-size: 3rem; font-weight: 800;
+  line-height: 1; margin-bottom: 10px; letter-spacing: -2px;
+  background: linear-gradient(135deg, var(--green), var(--green-light));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.stat-label { font-size: 0.95rem; color: var(--text-muted); font-weight: 500; }
+
+.advantages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
+.advantage-card {
+  background: #fff; border-radius: var(--radius); padding: 36px 28px;
+  box-shadow: 0 4px 20px rgba(30, 107, 67, 0.06);
+  transition: var(--transition);
+  border: 1px solid rgba(30, 107, 67, 0.06);
+  opacity: 0; transform: translateY(40px);
+  position: relative; overflow: hidden;
+}
+.advantage-card::before {
+  content: ''; position: absolute; top: 0; left: 0;
+  width: 100%; height: 4px;
+  background: linear-gradient(90deg, var(--green), var(--gold));
+  transform: scaleX(0); transform-origin: left; transition: var(--transition);
+}
+.advantage-card:hover::before { transform: scaleX(1); }
+.advantage-card.visible { opacity: 1; transform: translateY(0); }
+.advantage-card:hover { transform: translateY(-10px); box-shadow: 0 20px 50px rgba(30, 107, 67, 0.15); }
+.advantage-icon {
+  width: 64px; height: 64px;
+  background: linear-gradient(135deg, var(--green-soft), #fff);
+  border-radius: 18px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem; margin-bottom: 22px;
+  box-shadow: 0 4px 12px rgba(30, 107, 67, 0.08);
+}
+.advantage-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 12px; color: var(--text-dark); }
+.advantage-card p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.65; }
+
+.atmosphere { background: var(--white); overflow: hidden; }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 20px; height: 540px;
+}
+.gallery-item {
+  position: relative; border-radius: var(--radius);
+  overflow: hidden; box-shadow: 0 8px 30px rgba(30, 107, 67, 0.12);
+  cursor: pointer; background: var(--green-soft);
+}
+.gallery-item:first-child { grid-row: 1 / 3; }
+.gallery-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.8s ease;
+}
+.gallery-item:hover img { transform: scale(1.08); }
+.gallery-item::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(15, 26, 20, 0.85) 0%, transparent 60%);
+  opacity: 0; transition: var(--transition);
+}
+.gallery-item:hover::after { opacity: 1; }
+.gallery-caption {
+  position: absolute; bottom: 20px; left: 22px; right: 22px;
+  color: #fff; font-weight: 600; font-size: 1.05rem;
+  z-index: 2; opacity: 0; transform: translateY(15px);
+  transition: var(--transition);
+}
+.gallery-item:hover .gallery-caption { opacity: 1; transform: translateY(0); }
+
+.menu-section {
+  background: var(--dark); color: #fff;
+  position: relative; overflow: hidden;
+}
+.menu-section::before {
+  content: ''; position: absolute;
+  top: -50%; right: -20%;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(201, 168, 76, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.menu-section .section-header h2 { color: #fff; }
+.menu-section .section-header p { color: rgba(255,255,255,0.6); }
+.menu-section .section-tag { color: var(--gold-light); }
+.menu-section .section-tag::before, .menu-section .section-tag::after { background: var(--gold-light); }
+
+.menu-tabs { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 48px; }
+.menu-tab {
+  padding: 12px 26px; border-radius: 50px;
+  font-size: 0.92rem; font-weight: 600; cursor: pointer;
+  border: 2px solid rgba(255,255,255,0.15);
+  background: transparent; color: rgba(255,255,255,0.7);
+  transition: var(--transition);
+}
+.menu-tab:hover { border-color: var(--gold); color: var(--gold); }
+.menu-tab.active {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border-color: var(--gold); color: #fff;
+  box-shadow: 0 6px 20px rgba(201, 168, 76, 0.4);
+}
+
+.menu-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 28px; position: relative; z-index: 1;
+}
+.menu-card {
+  background: var(--dark-card); border-radius: var(--radius);
+  overflow: hidden; transition: var(--transition);
+  border: 1px solid rgba(255,255,255,0.06); position: relative;
+  display: flex; flex-direction: column;
+}
+.menu-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  border-color: rgba(201, 168, 76, 0.3);
+}
+.menu-card-visual {
+  width: 100%; aspect-ratio: 16/10;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 4rem;
+  position: relative;
+  background: linear-gradient(135deg, rgba(30, 107, 67, 0.3), rgba(201, 168, 76, 0.15));
+  overflow: hidden;
+}
+.menu-card-visual::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 30% 30%, rgba(201, 168, 76, 0.2), transparent 60%);
+}
+.menu-card-visual .emoji {
+  position: relative; z-index: 2;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+  transition: transform 0.5s ease;
+}
+.menu-card:hover .menu-card-visual .emoji { transform: scale(1.15) rotate(-5deg); }
+.menu-badge {
+  position: absolute; top: 14px; left: 14px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: #fff; padding: 5px 12px; border-radius: 50px;
+  font-size: 0.72rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1px; z-index: 3;
+}
+.menu-card-body { padding: 22px 24px 24px; flex-grow: 1; display: flex; flex-direction: column; }
+.menu-card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+.menu-card h4 { font-size: 1.1rem; font-weight: 700; color: #fff; line-height: 1.3; }
+.menu-card-price { font-size: 1.25rem; font-weight: 800; color: var(--gold-light); white-space: nowrap; }
+.menu-card-desc { font-size: 0.88rem; color: rgba(255,255,255,0.5); margin-bottom: 12px; flex-grow: 1; line-height: 1.55; }
+.menu-card-weight { font-size: 0.8rem; color: rgba(255,255,255,0.4); margin-bottom: 16px; }
+.btn-add {
+  width: 100%; padding: 12px; border-radius: var(--radius-sm);
+  background: rgba(201, 168, 76, 0.15);
+  border: 1px solid rgba(201, 168, 76, 0.3);
+  color: var(--gold-light); font-size: 0.92rem; font-weight: 700;
+  cursor: pointer; transition: var(--transition);
+}
+.btn-add:hover { background: var(--gold); color: #fff; transform: translateY(-2px); }
+.btn-add.added { background: var(--gold); color: #fff; }
+
+.reviews-section { background: var(--green-pale); }
+.reviews-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 28px; margin-bottom: 48px;
+}
+.review-card {
+  background: #fff; border-radius: var(--radius); padding: 34px;
+  box-shadow: 0 4px 20px rgba(30, 107, 67, 0.06);
+  transition: var(--transition);
+  border: 1px solid rgba(30, 107, 67, 0.06); position: relative;
+}
+.review-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(30, 107, 67, 0.12); }
+.review-card::before {
+  content: '"'; position: absolute; top: 10px; right: 24px;
+  font-size: 6rem; color: var(--green-soft);
+  font-family: Georgia, serif; line-height: 1;
+}
+.review-stars { color: var(--gold); font-size: 1.1rem; margin-bottom: 16px; letter-spacing: 3px; }
+.review-text { font-size: 1rem; color: var(--text-body); line-height: 1.75; margin-bottom: 20px; font-style: italic; position: relative; z-index: 1; }
+.review-author { font-size: 0.9rem; font-weight: 700; color: var(--green-dark); }
+.reviews-link { text-align: center; }
+.reviews-link a {
+  display: inline-flex; align-items: center; gap: 10px;
+  color: var(--green); text-decoration: none;
+  font-weight: 700; font-size: 1rem;
+  transition: var(--transition);
+  padding: 14px 28px; border-radius: 50px;
+  background: #fff; border: 2px solid var(--green);
+}
+.reviews-link a:hover { background: var(--green); color: #fff; transform: translateY(-3px); }
+
+.booking-section {
+  background: linear-gradient(135deg, var(--cream) 0%, var(--green-soft) 100%);
+}
+.booking-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.booking-form {
+  background: #fff; border-radius: var(--radius); padding: 42px;
+  box-shadow: 0 20px 60px rgba(30, 107, 67, 0.12);
+  border: 1px solid rgba(30, 107, 67, 0.08);
+  position: relative; overflow: hidden;
+}
+.booking-form::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 4px; background: linear-gradient(90deg, var(--green), var(--gold), var(--green));
+}
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; font-size: 0.88rem; font-weight: 700; color: var(--text-dark); margin-bottom: 8px; }
+.form-group input, .form-group select {
+  width: 100%; padding: 13px 18px; border-radius: var(--radius-sm);
+  border: 2px solid rgba(30, 107, 67, 0.12);
+  background: var(--cream); color: var(--text-dark);
+  font-size: 0.98rem; transition: var(--transition);
+  outline: none; font-family: inherit;
+}
+.form-group input:focus, .form-group select:focus {
+  border-color: var(--green); background: #fff;
+  box-shadow: 0 0 0 4px rgba(40, 133, 84, 0.1);
+}
+.booking-form .btn { width: 100%; padding: 15px; font-size: 1.05rem; margin-top: 10px; font-weight: 700; }
+.form-success { display: none; text-align: center; padding: 40px 30px; }
+.form-success.active { display: block; animation: fadeInUp 0.5s ease; }
+.form-success-icon {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--green), var(--green-light));
+  color: #fff; font-size: 2.5rem;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px; box-shadow: 0 8px 24px rgba(40, 133, 84, 0.3);
+}
+.form-success h3 { color: var(--green-dark); margin-bottom: 10px; font-size: 1.5rem; font-weight: 800; }
+.form-success p { color: var(--text-muted); font-size: 1.05rem; }
+
+.contacts-info { display: flex; flex-direction: column; gap: 24px; }
+.contact-card {
+  background: #fff; border-radius: var(--radius); padding: 30px;
+  box-shadow: 0 8px 30px rgba(30, 107, 67, 0.08);
+  border: 1px solid rgba(30, 107, 67, 0.06);
+}
+.contact-item { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
+.contact-item:last-child { margin-bottom: 0; }
+.contact-icon {
+  width: 48px; height: 48px; border-radius: 14px;
+  background: linear-gradient(135deg, var(--green-soft), #fff);
+  color: var(--green);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(30, 107, 67, 0.1);
+}
+.contact-item h4 { font-size: 0.78rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+.contact-item p, .contact-item a { color: var(--text-dark); text-decoration: none; font-size: 1rem; font-weight: 600; line-height: 1.5; }
+.contact-item a:hover { color: var(--green); }
+.contact-buttons { display: flex; flex-direction: column; gap: 14px; }
+.contact-buttons .btn { padding: 14px; font-size: 0.95rem; font-weight: 700; }
+
+.footer {
+  background: var(--dark); padding: 50px 24px 30px;
+  text-align: center; position: relative; color: rgba(255,255,255,0.7);
+}
+.footer::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 3px; background: linear-gradient(90deg, var(--gold), var(--green-light), var(--gold));
+}
+.footer p { font-size: 0.9rem; margin-top: 12px; }
+.footer a { color: var(--gold-light); text-decoration: none; font-weight: 600; }
+.footer-logo { display: inline-flex; align-items: center; gap: 12px; color: #fff; font-weight: 700; font-size: 1.2rem; margin-bottom: 16px; }
+.footer-social { display: flex; gap: 12px; justify-content: center; margin: 20px 0; }
+.footer-social a {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; text-decoration: none; font-size: 1.2rem;
+  transition: var(--transition);
+}
+.footer-social a:hover { background: var(--green); transform: translateY(-3px); }
+
+.cart-float { position: fixed; bottom: 28px; right: 28px; z-index: 900; display: none; }
+.cart-float.visible { display: block; animation: fadeInUp 0.4s ease; }
+.cart-btn {
+  width: 66px; height: 66px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--green), var(--green-dark));
+  border: none; color: #fff; font-size: 1.5rem; cursor: pointer;
+  box-shadow: 0 8px 28px rgba(40, 133, 84, 0.45);
+  transition: var(--transition); position: relative;
+}
+.cart-btn:hover { transform: scale(1.12) rotate(10deg); }
+.cart-count {
+  position: absolute; top: -5px; right: -5px;
+  min-width: 24px; height: 24px; padding: 0 7px;
+  border-radius: 50%; background: var(--gold); color: #fff;
+  font-size: 0.75rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  border: 3px solid #fff;
+}
+.cart-popup {
+  position: fixed; bottom: 110px; right: 28px;
+  width: 380px; max-width: calc(100vw - 56px);
+  background: #fff; border-radius: var(--radius);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  z-index: 901; display: none; overflow: hidden;
+}
+.cart-popup.active { display: block; animation: fadeInUp 0.3s ease; }
+.cart-popup-header {
+  padding: 20px 24px; border-bottom: 1px solid rgba(30, 107, 67, 0.08);
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--green-soft);
+}
+.cart-popup-header h4 { color: var(--green-dark); font-size: 1.1rem; font-weight: 700; }
+.cart-close { background: none; border: none; color: var(--text-muted); font-size: 1.4rem; cursor: pointer; }
+.cart-items { max-height: 280px; overflow-y: auto; padding: 12px 24px; }
+.cart-item { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid rgba(30, 107, 67, 0.06); }
+.cart-item:last-child { border-bottom: none; }
+.cart-item-name { font-size: 0.92rem; color: var(--text-dark); flex: 1; font-weight: 500; }
+.cart-item-price { font-size: 0.92rem; color: var(--green); font-weight: 700; margin-left: 12px; }
+.cart-item-remove { background: none; border: none; color: #e74c3c; font-size: 1.1rem; cursor: pointer; margin-left: 12px; }
+.cart-total {
+  padding: 18px 24px; border-top: 2px solid rgba(30, 107, 67, 0.1);
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--cream);
+}
+.cart-total span:first-child { color: var(--text-body); font-weight: 700; }
+.cart-total span:last-child { color: var(--green-dark); font-size: 1.4rem; font-weight: 800; }
+.cart-actions { padding: 16px 24px 22px; display: flex; flex-direction: column; gap: 12px; }
+.cart-actions .btn { width: 100%; font-size: 0.92rem; padding: 13px; }
+
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 900px) {
+  .nav-desktop { display: none; }
+  .burger { display: flex; }
+  .header-buttons .btn-outline, .header-buttons .btn-telegram { display: none; }
+  .booking-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; height: auto; }
+  .gallery-item:first-child { grid-row: auto; grid-column: 1 / 3; aspect-ratio: 16/9; }
+  .gallery-item { aspect-ratio: 4/3; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .stat-item:not(:last-child)::after { display: none; }
+  .hero { padding: 100px 20px 60px; }
+  .section { padding: 70px 20px; }
+}
+@media (max-width: 600px) {
+  .header-inner { padding: 10px 16px; }
+  .logo-text strong { font-size: 1rem; }
+  .logo-text span { font-size: 0.68rem; }
+  .hero-buttons { flex-direction: column; align-items: center; }
+  .hero-buttons .btn { width: 100%; max-width: 320px; }
+  .menu-grid { grid-template-columns: 1fr; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .advantages-grid { grid-template-columns: 1fr; }
+  .booking-form { padding: 28px 22px; }
+  .cart-popup { right: 12px; left: 12px; width: auto; bottom: 95px; }
+  .cart-float { right: 16px; bottom: 16px; }
+  .section-header h2 { font-size: 1.7rem; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .gallery-item:first-child { grid-column: auto; }
+  .stat-number { font-size: 2.2rem; }
+}
+@media (max-width: 380px) { .logo-text span { display: none; } }
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--green); border-radius: 5px; }
+::selection { background: var(--green); color: #fff; }
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header class="header" id="header">
+  <div class="header-inner">
+    <a href="#" class="logo-wrap">
+      <div class="logo-avatar">
+        <img src="https://i.ibb.co/spF8LSvQ/S-height.webp" alt="Кафе Грёз">
+      </div>
+      <div class="logo-text">
+        <strong>Кафе Грёз</strong>
+        <span>Луховицы • с 2015 года</span>
+      </div>
+    </a>
+    <nav class="nav-desktop">
+      <a href="#advantages">О нас</a>
+      <a href="#atmosphere">Атмосфера</a>
+      <a href="#menu">Меню</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#booking">Контакты</a>
+    </nav>
+    <div class="header-buttons">
+      <a href="#booking" class="btn btn-primary">Забронировать</a>
+      <a href="https://t.me/CafeGrez_bot" target="_blank" class="btn btn-telegram">Telegram</a>
+      <div class="burger" id="burger"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#advantages" onclick="closeMobile()">О нас</a>
+  <a href="#atmosphere" onclick="closeMobile()">Атмосфера</a>
+  <a href="#menu" onclick="closeMobile()">Меню</a>
+  <a href="#reviews" onclick="closeMobile()">Отзывы</a>
+  <a href="#booking" onclick="closeMobile()">Бронь столика</a>
+  <a href="https://t.me/CafeGrez_bot" target="_blank" class="btn btn-telegram" onclick="closeMobile()">Telegram</a>
+</div>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="star">★</span> Рейтинг 4.4 на Яндекс Картах • Более 500 отзывов</div>
+    <h1>Кафе <span class="accent">Грёз</span> — место для тёплых встреч, семейных праздников и ярких выходных</h1>
+    <p class="hero-subtitle">Большие порции, уютный лофт, детская комната для малышей и дискотеки по пятницам и субботам в самом центре Луховиц.</p>
+    <div class="hero-buttons">
+      <a href="#menu" class="btn btn-gold">🍽 Смотреть меню</a>
+      <a href="https://t.me/CafeGrez_bot" target="_blank" class="btn btn-white">📱 Заказать доставку</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Листайте вниз</span>
+    <span style="font-size: 1.2rem;">↓</span>
+  </div>
+</section>
+
+<section class="stats-section">
+  <div class="stats-grid">
+    <div class="stat-item"><div class="stat-number" data-target="500">0</div><div class="stat-label">Довольных гостей</div></div>
+    <div class="stat-item"><div class="stat-number">4.4★</div><div class="stat-label">Рейтинг на Яндекс</div></div>
+    <div class="stat-item"><div class="stat-number" data-target="8">0</div><div class="stat-label">Лет работы</div></div>
+    <div class="stat-item"><div class="stat-number">40 мин</div><div class="stat-label">Быстрая доставка</div></div>
+  </div>
+</section>
+
+<section class="section" id="advantages">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Почему мы</div>
+      <h2>Четыре причины вернуться снова</h2>
+      <p>В «Грёз» каждая деталь продумана для вашего комфорта</p>
+    </div>
+    <div class="advantages-grid">
+      <div class="advantage-card">
+        <div class="advantage-icon">🧸</div>
+        <h3>Детская комната</h3>
+        <p>Отдельная игровая зона с игрушками, пока родители отдыхают. Безопасно, весело и под присмотром.</p>
+      </div>
+      <div class="advantage-card">
+        <div class="advantage-icon">🥂</div>
+        <h3>Банкеты и мероприятия</h3>
+        <p>Уютный зал для дней рождения, юбилеев, семейных праздников, корпоративов и поминальных обедов. Индивидуальное банкетное меню и закрытие зала под ваше событие.</p>
+      </div>
+      <div class="advantage-card">
+        <div class="advantage-icon">🎶</div>
+        <h3>Дискотеки в выходные</h3>
+        <p>Зажигательная музыка и танцпол каждую пятницу и субботу. DJ-сеты и тематические вечера.</p>
+      </div>
+      <div class="advantage-card">
+        <div class="advantage-icon">🍱</div>
+        <h3>Бизнес-ланчи и доставка</h3>
+        <p>Сытные обеды по будням с 11:00 до 15:00 от 370 ₽ и быстрая доставка по городу за 40 минут.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section atmosphere" id="atmosphere">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Атмосфера</div>
+      <h2>Загляните к нам заранее</h2>
+      <p>Реальные фото из нашего зала и кухни</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="https://i.ibb.co/JjjL62QY/XXXL-1.webp" alt="Зал кафе Грёз">
+        <div class="gallery-caption">Наш зал готов к вашему празднику</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://i.ibb.co/Nd67VjJv/XXXL-5.webp" alt="Мидии">
+        <div class="gallery-caption">Свежие мидии с лаймом</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://i.ibb.co/Q3vBQbTW/XXXL-4.webp" alt="Роллы">
+        <div class="gallery-caption">Фирменные роллы</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://i.ibb.co/N6tH8NLy/XXXL-7.webp" alt="Нарезка">
+        <div class="gallery-caption">Банкетная сервировка</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://i.ibb.co/JjjL62QY/XXXL-1.webp" alt="Интерьер">
+        <div class="gallery-caption">Тёплая атмосфера вечера</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section menu-section" id="menu">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Наше меню</div>
+      <h2>Выберите любимое блюдо</h2>
+      <p>Готовим из свежих продуктов с любовью к каждому гостю</p>
+    </div>
+    <div class="menu-tabs">
+      <button class="menu-tab active" data-tab="popular">Популярное</button>
+      <button class="menu-tab" data-tab="pizza">Пицца</button>
+      <button class="menu-tab" data-tab="salads">Салаты</button>
+      <button class="menu-tab" data-tab="lunch">Бизнес-ланчи</button>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<section class="section reviews-section" id="reviews">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Отзывы</div>
+      <h2>Что говорят наши гости</h2>
+      <p>Реальные впечатления тех, кто уже был в «Грёз»</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">«Огромные порции — реально не смогли всё съесть! Пицца тонкая, хрустящая, начинки много. Роллы свежие и красиво поданы. Обязательно вернёмся!»</p>
+        <div class="review-author">— Анна К., декабрь 2026</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">«Отмечали день рождения мамы — всё организовали идеально. Отдельный зал, красивая сервировка, официанты вежливые и внимательные. Детская комната — спасение!»</p>
+        <div class="review-author">— Дмитрий В., ноябрь 2026</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">«Ходим на бизнес-ланчи каждую неделю — всегда вкусно и сытно. А по пятницам остаются на дискотеку! Атмосфера супер, музыка отличная.»</p>
+        <div class="review-author">— Елена и Сергей, октябрь 2026</div>
+      </div>
+    </div>
+    <div class="reviews-link">
+      <a href="https://yandex.ru/maps" target="_blank">📍 Читать все 524 отзыва на Яндекс Картах →</a>
+    </div>
+  </div>
+</section>
+
+<section class="section booking-section" id="booking">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Бронь и контакты</div>
+      <h2>Забронируйте столик онлайн</h2>
+      <p>Мы свяжемся с вами в течение 15 минут для подтверждения</p>
+    </div>
+    <div class="booking-grid">
+      <div class="booking-form" id="bookingForm">
+        <div id="formFields">
+          <div class="form-group"><label>Ваше имя</label><input type="text" id="guestName" placeholder="Как к вам обращаться?" required></div>
+          <div class="form-group"><label>Телефон</label><input type="tel" id="guestPhone" placeholder="+7 (___) ___-__-__" required></div>
+          <div class="form-group"><label>Дата и время</label><input type="datetime-local" id="guestDate" required></div>
+          <div class="form-group"><label>Количество гостей</label>
+            <select id="guestCount">
+              <option value="1">1 гость</option><option value="2" selected>2 гостя</option><option value="3">3 гостя</option><option value="4">4 гостя</option><option value="5">5 гостей</option><option value="6">6 гостей</option><option value="7-10">7–10 гостей</option><option value="10+">Более 10 (банкет)</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Повод</label>
+            <select id="guestOccasion">
+              <option value="dinner">Ужин</option><option value="birthday">День рождения</option><option value="banquet">Банкет / юбилей</option><option value="memorial">Поминальный обед</option><option value="other">Другое</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" onclick="submitBooking()">Забронировать столик</button>
+        </div>
+        <div class="form-success" id="formSuccess">
+          <div class="form-success-icon">✓</div>
+          <h3>Заявка отправлена!</h3>
+          <p>Мы свяжемся с вами в течение 15 минут.</p>
+        </div>
+      </div>
+      <div class="contacts-info">
+        <div class="contact-card">
+          <div class="contact-item"><div class="contact-icon">📍</div><div><h4>Адрес</h4><p>Московская область, г. Луховицы, ул. Пушкина, д. 139А</p></div></div>
+          <div class="contact-item"><div class="contact-icon">📞</div><div><h4>Телефон</h4><a href="tel:+79660688753">+7 (966) 068-87-53</a></div></div>
+          <div class="contact-item"><div class="contact-icon">🕐</div><div><h4>Режим работы</h4><p>Пн–Чт: 10:00 – 23:00<br>Пт–Сб: 10:00 – 02:00<br>Вс: 10:00 – 23:00</p></div></div>
+        </div>
+        <div class="contact-buttons">
+          <a href="https://t.me/CafeGrez_bot" target="_blank" class="btn btn-telegram">📱 Telegram-бот доставки</a>
+          <a href="#" class="btn btn-gold">🛵 MAX — быстрый заказ</a>
+          <a href="tel:+79660688753" class="btn btn-outline">📞 Позвонить нам</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-logo">🌿 Кафе Грёз • Луховицы</div>
+  <div class="footer-social">
+    <a href="https://t.me/CafeGrez_bot" target="_blank">📱</a>
+    <a href="tel:+79660688753">📞</a>
+    <a href="https://yandex.ru/maps" target="_blank">📍</a>
+  </div>
+  <p>© 2026 Кафе «Грёз» • г. Луховицы, ул. Пушкина, 139А • <a href="tel:+79660688753">+7 (966) 068-87-53</a></p>
+</footer>
+
+<div class="cart-float" id="cartFloat">
+  <button class="cart-btn" onclick="toggleCart()">🛒<span class="cart-count" id="cartCount">0</span></button>
+</div>
+
+<div class="cart-popup" id="cartPopup">
+  <div class="cart-popup-header"><h4>🛒 Ваш заказ</h4><button class="cart-close" onclick="toggleCart()">✕</button></div>
+  <div class="cart-items" id="cartItems"><p style="color: var(--text-muted); text-align: center; padding: 20px;">Корзина пуста</p></div>
+  <div class="cart-total"><span>Итого:</span><span id="cartTotal">0 ₽</span></div>
+  <div class="cart-actions">
+    <a href="https://t.me/CafeGrez_bot" target="_blank" class="btn btn-telegram">Оформить через Telegram</a>
+    <a href="tel:+79660688753" class="btn btn-primary">Заказать по телефону</a>
+  </div>
+</div>
+
+<script>
+const menuData = {
+  popular: [
+    { name: 'Пицца «Мясная»', desc: 'Пепперони, бекон, ветчина, моцарелла, фирменный соус', weight: '33 см, ~650 г', price: 1140, emoji: '🍕', badge: 'ХИТ' },
+    { name: 'Салат с хрустящим баклажаном', desc: 'Баклажан, томаты черри, микс салатов, кунжут, соус понзу', weight: '280 г', price: 650, emoji: '🥗' },
+    { name: '«Цезарь» с курицей', desc: 'Романо, куриное филе гриль, пармезан, крутоны', weight: '300 г', price: 610, emoji: '🥬', badge: 'ХИТ' },
+    { name: 'Пицца «Тоскано»', desc: 'Куриное филе, грибы, моцарелла, сливочный соус, руккола', weight: '33 см, ~600 г', price: 1020, emoji: '🍕' },
+  ],
+  pizza: [
+    { name: 'Пицца «Мясная»', desc: 'Пепперони, бекон, ветчина, моцарелла, фирменный соус', weight: '33 см', price: 1140, emoji: '🍕', badge: 'ХИТ' },
+    { name: 'Пицца «Тоскано»', desc: 'Куриное филе, грибы, моцарелла, сливочный соус, руккола', weight: '33 см', price: 1020, emoji: '🍕' },
+    { name: 'Пицца «Маргарита»', desc: 'Томатный соус, моцарелла, базилик, оливковое масло', weight: '33 см', price: 780, emoji: '🍕' },
+    { name: 'Пицца «Четыре сыра»', desc: 'Моцарелла, горгонзола, пармезан, чеддер', weight: '33 см', price: 980, emoji: '🧀' },
+    { name: 'Пицца «Пепперони»', desc: 'Острая пепперони, моцарелла, томатный соус', weight: '33 см', price: 890, emoji: '🌶️', badge: 'NEW' },
+  ],
+  salads: [
+    { name: 'Салат с хрустящим баклажаном', desc: 'Баклажан, томаты черри, микс салатов, кунжут, соус понзу', weight: '280 г', price: 650, emoji: '🍆' },
+    { name: '«Цезарь» с курицей', desc: 'Романо, куриное филе гриль, пармезан, крутоны', weight: '300 г', price: 610, emoji: '🥬', badge: 'ХИТ' },
+    { name: '«Цезарь» с креветками', desc: 'Романо, тигровые креветки, пармезан, авокадо', weight: '310 г', price: 650, emoji: '🦐' },
+    { name: 'Тёплый салат «Будапешт»', desc: 'Говядина су-вид, картофель, микс салатов, горчичный дрессинг', weight: '320 г', price: 830, emoji: '🥩' },
+    { name: 'Греческий салат', desc: 'Томаты, огурцы, перец, оливки, фета, оливковое масло', weight: '300 г', price: 520, emoji: '🫒' },
+  ],
+  lunch: [
+    { name: 'Полный бизнес-ланч', desc: 'Салат дня + суп дня + горячее с гарниром + напиток + хлеб', weight: 'комплекс', price: 450, emoji: '🍱', badge: 'ВЫГОДНО' },
+    { name: 'Мини-ланч', desc: 'Суп дня + горячее с гарниром + напиток', weight: 'комплекс', price: 370, emoji: '🥘' },
+    { name: 'Бизнес-ланч «Премиум»', desc: '2 салата + суп + горячее + десерт + напиток', weight: 'комплекс', price: 590, emoji: '🍲' },
+  ]
+};
+
+let cart = [];
+
+function renderMenu(category) {
+  const grid = document.getElementById('menuGrid');
+  const items = menuData[category] || [];
+  grid.innerHTML = items.map((item) => `
+    <div class="menu-card">
+      <div class="menu-card-visual">
+        ${item.badge ? `<div class="menu-badge">${item.badge}</div>` : ''}
+        <span class="emoji">${item.emoji}</span>
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-header">
+          <h4>${item.name}</h4>
+          <span class="menu-card-price">${item.price} ₽</span>
+        </div>
+        <p class="menu-card-desc">${item.desc}</p>
+        <p class="menu-card-weight">⚖ ${item.weight}</p>
+        <button class="btn-add" onclick="addToCart('${item.name.replace(/'/g, "\\'")}', ${item.price}, this)">+ В заказ</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+document.querySelectorAll('.menu-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    renderMenu(tab.dataset.tab);
+  });
+});
+
+function addToCart(name, price, btn) {
+  cart.push({ name, price });
+  btn.textContent = '✓ Добавлено';
+  btn.classList.add('added');
+  setTimeout(() => { btn.textContent = '+ В заказ'; btn.classList.remove('added'); }, 1500);
+  updateCart();
+}
+
+function updateCart() {
+  document.getElementById('cartCount').textContent = cart.length;
+  document.getElementById('cartFloat').classList.toggle('visible', cart.length > 0);
+  const itemsEl = document.getElementById('cartItems');
+  if (cart.length === 0) {
+    itemsEl.innerHTML = '<p style="color: var(--text-muted); text-align: center; padding: 20px;">Корзина пуста</p>';
+  } else {
+    itemsEl.innerHTML = cart.map((item, idx) => `
+      <div class="cart-item">
+        <span class="cart-item-name">${item.name}</span>
+        <span class="cart-item-price">${item.price} ₽</span>
+        <button class="cart-item-remove" onclick="removeFromCart(${idx})">✕</button>
+      </div>
+    `).join('');
+  }
+  document.getElementById('cartTotal').textContent = cart.reduce((s, i) => s + i.price, 0) + ' ₽';
+}
+
+function removeFromCart(idx) { cart.splice(idx, 1); updateCart(); }
+function toggleCart() { document.getElementById('cartPopup').classList.toggle('active'); }
+
+const burger = document.getElementById('burger');
+const mobileMenu = document.getElementById('mobileMenu');
+burger.addEventListener('click', () => {
+  burger.classList.toggle('active');
+  mobileMenu.classList.toggle('active');
+  document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+});
+function closeMobile() { burger.classList.remove('active'); mobileMenu.classList.remove('active'); document.body.style.overflow = ''; }
+
+function submitBooking() {
+  const name = document.getElementById('guestName').value.trim();
+  const phone = document.getElementById('guestPhone').value.trim();
+  const date = document.getElementById('guestDate').value;
+  if (!name || !phone || !date) { alert('Заполните все обязательные поля'); return; }
+  document.getElementById('formFields').style.display = 'none';
+  document.getElementById('formSuccess').classList.add('active');
+}
+
+window.addEventListener('scroll', () => {
+  const header = document.getElementById('header');
+  header.classList.toggle('scrolled', window.scrollY > 20);
+  const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+  const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  document.getElementById('scrollProgress').style.width = (winScroll / height) * 100 + '%';
+});
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+}, { threshold: 0.15 });
+document.querySelectorAll('.advantage-card').forEach(card => observer.observe(card));
+
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const target = parseInt(el.dataset.target);
+      if (target) {
+        let current = 0;
+        const step = target / 40;
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) { current = target; clearInterval(timer); }
+          el.textContent = Math.floor(current) + '+';
+        }, 30);
+      }
+      counterObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.stat-number[data-target]').forEach(el => counterObserver.observe(el));
+
+renderMenu('popular');
+
+document.addEventListener('click', (e) => {
+  const popup = document.getElementById('cartPopup');
+  const float = document.getElementById('cartFloat');
+  if (popup.classList.contains('active') && !popup.contains(e.target) && !float.contains(e.target)) {
+    popup.classList.remove('active');
+  }
+});
+</script>
+
+</body>
+</html>
